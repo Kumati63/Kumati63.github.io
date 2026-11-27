@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef1f4; --ink:#1b2a41; --muted:#56637a; --line:#c9d1dc; --accent:#2f5bea; --accent-ink:#fff;
+  --bg:#eef1f4; --card:#f8f9fb; --ink:#1b2a41; --muted:#56637a; --line:#c9d1dc; --accent:#2f5bea; --accent-ink:#fff;
   --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'Source Serif 4',Georgia,serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#121a28;--ink:#e6ebf3;--muted:#98a5bb;--line:#2b384d;--accent:#7d9bff;--accent-ink:#0f1626;color-scheme:dark}
+  :root{--bg:#121a28;--card:#18233a;--ink:#e6ebf3;--muted:#98a5bb;--line:#2b384d;--accent:#7d9bff;--accent-ink:#0f1626;color-scheme:dark}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -29,18 +29,43 @@ h1{font:700 clamp(2.8rem,10vw,5.5rem)/.98 var(--head);letter-spacing:-.03em;marg
 .hero p{font-size:1.3rem;max-width:34rem;margin:0 0 1.75rem}
 .btn{display:inline-block;font:700 1rem var(--head);background:var(--accent);color:var(--accent-ink);padding:.75rem 1.3rem;border-radius:.5rem;text-decoration:none}
 .btn:hover{filter:brightness(1.1)}
-section{border-top:1.5px solid var(--ink);padding:2rem 0 2.5rem}
+.block{border-top:1.5px solid var(--ink);padding:2rem 0 2.5rem}
 h2{font:700 1.5rem var(--head);margin:0 0 1.25rem}
+h3{font:700 1.2rem var(--head);margin:0}
+
+/* Pestañas */
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;border-bottom:1.5px solid var(--line)}
+.tabs button{font:700 1rem var(--head);background:none;border:0;color:var(--muted);padding:.6rem 1rem;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.panel[hidden]{display:none}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:2px solid var(--line)}
+.timeline>li{position:relative;padding:0 0 1.5rem 1rem}
+.timeline>li::before{content:"";position:absolute;left:-1.25rem;top:.55rem;width:.6rem;height:.6rem;margin-left:-.3rem;border-radius:50%;background:var(--accent)}
+.timeline .meta{margin:.15rem 0 .6rem;color:var(--muted);font:500 .95rem var(--head)}
+.timeline ul{margin:0;padding-left:1.1rem}
+
+/* Proyectos */
+.group-title{font:700 1.05rem var(--head);color:var(--muted);margin:1.5rem 0 .75rem}
 .proj{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-.proj:first-of-type{padding-top:0}
-.proj h3{font:700 1.2rem var(--head);margin:0}
 .proj h3 a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
 .proj h3 a:hover{color:var(--accent)}
 .proj p{grid-column:1;margin:0;color:var(--muted)}
 .proj .tags{grid-row:1;grid-column:2;color:var(--muted);font:500 .9rem var(--head);align-self:center}
 @media(max-width:560px){.proj{grid-template-columns:1fr}.proj .tags{grid-row:auto;grid-column:1}}
-.skills{margin:1.25rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
-.skills li{font:500 .95rem var(--head);border:1.5px solid var(--line);border-radius:.4rem;padding:.25rem .7rem}
+
+/* Habilidades: 2 recuadros */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;padding:1.4rem}
+.card h3{font-size:1.05rem}
+.card .group{margin:.2rem 0 1.1rem;color:var(--muted);font-size:1rem}
+.card .group:last-child{margin-bottom:0}
+.card p{margin:0 0 1rem}
+.card .btn{margin-top:.25rem}
+@media(max-width:640px){.skills-grid{grid-template-columns:1fr}}
+
+.wishes{margin:0;padding-left:1.4rem}
+.wishes li{margin-bottom:.5rem}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-family:var(--head);font-weight:700}
 .links a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
 .links a:hover{color:var(--accent)}
@@ -57,11 +82,11 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
   <main>
     <div class="hero">
       <h1>Matías Araya.</h1>
-      <p>Hola, soy Matías, ingeniero en Informática en INACAP La Serena, Chile. Actualmete defendiendo mi tesis, y en busca de practica profesional o posible trabajo fijo.</p>
+      <p>Hola, soy Matías, ingeniero en Informática en INACAP La Serena, Chile. Actualmente defendiendo mi tesis, y en busca de práctica profesional o posible trabajo fijo.</p>
       <a class="btn" href="#contacto">Escríbeme</a>
     </div>
 
-    <section id="trayectoria">
+    <section class="block" id="trayectoria">
       <h2>Trayectoria</h2>
       <div class="tabs" role="tablist" aria-label="Trayectoria">
         <button type="button" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="true">Experiencia</button>
@@ -72,17 +97,17 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
         <ol class="timeline">
           <li>
             <h3>Líder técnico y desarrollador backend</h3>
-            <p class="meta">Proyecto de título para una empresa de ingeniería · Jul. 2026 – Oct. 2026</p>
+            <p class="meta">Proyecto de título para una empresa de ingeniería</p>
             <ul>
-              <li>Diseñé la arquitectura y desarrollé el backend en Python y FastAPI.</li>
-              <li>Integré APIs REST de los sistemas de la empresa y modelé la base de datos en PostgreSQL.</li>
-              <li>Automaticé procesos periódicos con notificaciones por correo y empaqueté la solución con Docker Compose.</li>
-              <li>Desarrollé pruebas automatizadas con pytest y entregué el código con su documentación.</li>
+              <li>Diseño de arquitectura y desarrollo del backend en Python y FastAPI.</li>
+              <li>Integración de APIs REST de los sistemas de la empresa y modelamiento de la base de datos en PostgreSQL.</li>
+              <li>Automatización de procesos periódicos con notificaciones por correo y empaquetado de la solución con Docker Compose.</li>
+              <li>Desarrollo de pruebas automatizadas con pytest y entrega del código con su documentación.</li>
             </ul>
           </li>
           <li>
-            <h3>Vendedor</h3>
-            <p class="meta">Feria del Libro, Zona Ilustradores · Temporadas de febrero, 2019 – 2022</p>
+            <h3>Ilustrador</h3>
+            <p class="meta">Feria del Libro, Zona Ilustradores</p>
             <ul>
               <li>Atención y venta directa a clientes.</li>
             </ul>
@@ -108,27 +133,25 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
       </div>
     </section>
 
-    <section id="experiencia">
+    <section class="block" id="proyectos">
       <h2>Proyectos</h2>
-      <section id="empresas">
-        <h3>Proyectos en empresas</h2>
-        <article class="proj">
-          <h3>Integración y comunicación entre áreas empresariales</h3>
-          <span class="tags">FastAPI · PostgreSQL · Docker · pytest</span>
-          <p>Proyecto de título para una empresa de ingeniería y protección contra incendios. Como líder técnico y desarrollador backend, diseñé la arquitectura, integré APIs REST, modelé la base de datos y automaticé procesos periódicos con notificaciones por correo. La solución se entregó con código, documentación y pruebas automatizadas.</p>
-        </article>
-      </section>
-      <section id="propios">
-        <h3>Proyectos propios</h2>
-        <article class="proj">
-          <h3><a href="https://github.com/Kumati63/yt_downloader">YTDownloader</a></h3>
-          <span class="tags">Django · yt-dlp · Bootstrap</span>
-          <p>Aplicación web hecha en Django para descargar videos de YouTube en varias resoluciones, o solo el audio. Es responsiva y muestra mensajes claros cuando la URL no es válida.</p>
-        </article>
-      </section>
+
+      <h3 class="group-title">Proyectos en empresas</h3>
+      <article class="proj">
+        <h3>Integración y comunicación entre áreas empresariales</h3>
+        <span class="tags">FastAPI · PostgreSQL · Docker · pytest</span>
+        <p>Proyecto de título para una empresa de ingeniería y protección contra incendios. Como líder técnico y desarrollador backend, diseñé la arquitectura, integré APIs REST, modelé la base de datos y automaticé procesos periódicos con notificaciones por correo. La solución se entregó con código, documentación y pruebas automatizadas.</p>
+      </article>
+
+      <h3 class="group-title">Proyectos propios</h3>
+      <article class="proj">
+        <h3><a href="https://github.com/Kumati63/yt_downloader">YTDownloader</a></h3>
+        <span class="tags">Django · yt-dlp · Bootstrap</span>
+        <p>Aplicación web hecha en Django para descargar videos de YouTube en varias resoluciones, o solo el audio. Es responsiva y muestra mensajes claros cuando la URL no es válida.</p>
+      </article>
     </section>
 
-    <section id="habilidades">
+    <section class="block" id="habilidades">
       <h2>Habilidades</h2>
       <div class="skills-grid">
         <div class="card">
@@ -143,23 +166,21 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
           <p>Trabajo principalmente en el backend: APIs REST, bases de datos relacionales y contenedores. También armo interfaces web con React.</p>
           <p>He desarrollado un proyecto para una empresa real y proyectos personales, como una aplicación para descargar videos.</p>
           <p>Mi currículum completo está disponible para descargar o por correo.</p>
-          <a class="btn" href="curriculum.pdf">Ver currículum</a>
+          <a class="btn" href="Curriculum_Matias_Araya.docx.pdf">Ver currículum</a>
         </div>
       </div>
     </section>
 
-    <section id="quiero-hacer">
+    <section class="block" id="quiero-hacer">
       <h2>Cosas que quiero hacer</h2>
-      <p>1.- crear algun software grande para divertirme, ya sea juego o algo sin mucha logica. 
-        2- codificar en vivo, o realizar videos instruccivos para nuevos programadores. 
-        3.- mejorar en la robotica y construir algun robot humanoide.
-        4.- </p>
-      <ul class="skills" aria-label="Habilidades">
-        <li>Python</li><li>FastAPI</li><li>Django</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Git</li><li>pytest</li><li>C# (básico)</li>
-      </ul>
+      <ol class="wishes">
+        <li>Crear algún software grande para divertirme, ya sea un juego o algo sin mucha lógica.</li>
+        <li>Codificar en vivo o realizar videos instructivos para nuevos programadores.</li>
+        <li>Mejorar en la robótica y construir algún robot humanoide.</li>
+      </ol>
     </section>
 
-    <section id="contacto">
+    <section class="block" id="contacto">
       <h2>Contacto</h2>
       <p>Si tienes un proyecto, una oportunidad o quieres conversar, escríbeme.</p>
       <div class="links">
@@ -172,5 +193,28 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
 
   <footer>© 2026 Matías Araya Olivares</footer>
 </div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); select(next); next.focus(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
