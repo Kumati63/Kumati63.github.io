@@ -61,7 +61,54 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
       <a class="btn" href="#contacto">Escríbeme</a>
     </div>
 
-    <section id="proyectos">
+    <section id="trayectoria">
+      <h2>Trayectoria</h2>
+      <div class="tabs" role="tablist" aria-label="Trayectoria">
+        <button type="button" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="true">Experiencia</button>
+        <button type="button" role="tab" id="tab-edu" aria-controls="panel-edu" aria-selected="false" tabindex="-1">Educación</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-exp" aria-labelledby="tab-exp">
+        <ol class="timeline">
+          <li>
+            <h3>Líder técnico y desarrollador backend</h3>
+            <p class="meta">Proyecto de título para una empresa de ingeniería · Jul. 2026 – Oct. 2026</p>
+            <ul>
+              <li>Diseñé la arquitectura y desarrollé el backend en Python y FastAPI.</li>
+              <li>Integré APIs REST de los sistemas de la empresa y modelé la base de datos en PostgreSQL.</li>
+              <li>Automaticé procesos periódicos con notificaciones por correo y empaqueté la solución con Docker Compose.</li>
+              <li>Desarrollé pruebas automatizadas con pytest y entregué el código con su documentación.</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Vendedor</h3>
+            <p class="meta">Feria del Libro, Zona Ilustradores · Temporadas de febrero, 2019 – 2022</p>
+            <ul>
+              <li>Atención y venta directa a clientes.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-edu" aria-labelledby="tab-edu" hidden>
+        <ol class="timeline">
+          <li>
+            <h3>Ingeniería en Informática</h3>
+            <p class="meta">INACAP La Serena · 2025 – actualidad</p>
+          </li>
+          <li>
+            <h3>Analista Programador</h3>
+            <p class="meta">INACAP La Serena · 2023 – 2024</p>
+          </li>
+          <li>
+            <h3>Técnico en Electromecánica</h3>
+            <p class="meta">INACAP La Serena · 2021 – 2022</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="experiencia">
       <h2>Proyectos</h2>
       <section id="empresas">
         <h3>Proyectos en empresas</h2>
@@ -81,17 +128,32 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
       </section>
     </section>
 
-    <section id="quiero-hacer">
-      <h2>Cosas que quiero hacer</h2>
-      <p>1.- crear algun software grande para divertirme, ya sea juego o algo sin mucha logica. 2- </p>
-      <ul class="skills" aria-label="Habilidades">
-        <li>Python</li><li>FastAPI</li><li>Django</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Git</li><li>pytest</li><li>C# (básico)</li>
-      </ul>
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p class="group">React (Vite), JavaScript, HTML, CSS, Bootstrap</p>
+          <h3>Backend</h3>
+          <p class="group">Python, FastAPI, Django, APIs REST, SQLAlchemy, PostgreSQL, Alembic, C# (básico)</p>
+          <h3>Herramientas</h3>
+          <p class="group">Docker, Docker Compose, Git, pytest</p>
+        </div>
+        <div class="card">
+          <p>Trabajo principalmente en el backend: APIs REST, bases de datos relacionales y contenedores. También armo interfaces web con React.</p>
+          <p>He desarrollado un proyecto para una empresa real y proyectos personales, como una aplicación para descargar videos.</p>
+          <p>Mi currículum completo está disponible para descargar o por correo.</p>
+          <a class="btn" href="curriculum.pdf">Ver currículum</a>
+        </div>
+      </div>
     </section>
 
-    <section id="sobre-mi">
+    <section id="quiero-hacer">
       <h2>Cosas que quiero hacer</h2>
-      <p>1.- crear algun software grande para divertirme, ya sea juego o algo sin mucha logica. 2.- codificar en vivo, o realizar videos instruccivos para nuevos programadores. 3.- </p>
+      <p>1.- crear algun software grande para divertirme, ya sea juego o algo sin mucha logica. 
+        2- codificar en vivo, o realizar videos instruccivos para nuevos programadores. 
+        3.- mejorar en la robotica y construir algun robot humanoide.
+        4.- </p>
       <ul class="skills" aria-label="Habilidades">
         <li>Python</li><li>FastAPI</li><li>Django</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Git</li><li>pytest</li><li>C# (básico)</li>
       </ul>
