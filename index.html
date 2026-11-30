@@ -24,9 +24,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.65 var(--bod
 header{font-family:var(--head)}
 header a.brand{color:var(--ink);text-decoration:none;font-weight:700}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.hero{padding:5rem 0 3.5rem}
-h1{font:700 clamp(2.8rem,10vw,5.5rem)/.98 var(--head);letter-spacing:-.03em;margin:0 0 1.5rem}
-.hero p{font-size:1.3rem;max-width:75rem;margin:0 0 1.75rem}
+
+/* Presentación */
+.hero{display:flex;align-items:center;gap:3rem;padding:4rem 0 3.5rem}
+.avatar{flex:none;width:12rem;height:12rem;border-radius:50%;overflow:hidden;border:3px solid var(--accent);background:var(--card);display:grid;place-items:center;font:700 3.2rem var(--head);color:var(--muted)}
+.avatar img{grid-area:1/1;width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.hero{flex-direction:column;align-items:flex-start;gap:1.5rem}.avatar{width:8rem;height:8rem;font-size:2.2rem}}
+h1{font:700 clamp(2.8rem,9vw,5.5rem)/.98 var(--head);letter-spacing:-.03em;margin:0 0 1.5rem}
+.hero p{font-size:1.3rem;max-width:44rem;margin:0 0 1.75rem}
 .btn{display:inline-block;font:700 1rem var(--head);background:var(--accent);color:var(--accent-ink);padding:.75rem 1.3rem;border-radius:.5rem;text-decoration:none}
 .btn:hover{filter:brightness(1.1)}
 .block{border-top:1.5px solid var(--ink);padding:2rem 0 2.5rem}
@@ -47,7 +52,7 @@ h3{font:700 1.2rem var(--head);margin:0}
 
 /* Proyectos */
 .group-title{font:700 1.05rem var(--head);color:var(--muted);margin:1.5rem 0 .75rem}
-.proj{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:1fr auto;gap:.5rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .proj h3 a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
 .proj h3 a:hover{color:var(--accent)}
 .proj p{grid-column:1;margin:0;color:var(--muted)}
@@ -64,8 +69,6 @@ h3{font:700 1.2rem var(--head);margin:0}
 .card .btn{margin-top:.25rem}
 @media(max-width:640px){.skills-grid{grid-template-columns:1fr}}
 
-.wishes{margin:0;padding-left:1.4rem}
-.wishes li{margin-bottom:.5rem}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-family:var(--head);font-weight:700}
 .links a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
 .links a:hover{color:var(--accent)}
@@ -81,10 +84,15 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
 
   <main>
     <div class="hero">
-      <h1>Matías Araya.</h1>
-      <p>Hola, soy Matías, ingeniero en Informática en INACAP La Serena, Chile. Actualmente defendiendo mi tesis, y en busca de práctica profesional o posible trabajo fijo.</p>
-      <p></p>
-      <a class="btn" href="#contacto">Escríbeme</a>
+      <div class="avatar">
+        <span aria-hidden="true">MA</span>
+        <img src="foto.jpg" alt="Foto de Matías Araya Olivares" onerror="this.remove()">
+      </div>
+      <div>
+        <h1>Matías Araya.</h1>
+        <p>Hola, soy Matías, ingeniero en Informática en INACAP La Serena, Chile. Actualmente estoy defendiendo mi tesis y busco una práctica profesional o un trabajo fijo.</p>
+        <a class="btn" href="#contacto">Escríbeme</a>
+      </div>
     </div>
 
     <section class="block" id="trayectoria">
@@ -141,14 +149,15 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
       <article class="proj">
         <h3>Integración y comunicación entre áreas empresariales</h3>
         <span class="tags">FastAPI · PostgreSQL · Docker · pytest</span>
-        <p>Proyecto de título para una empresa de ingeniería y protección contra incendios. Como líder técnico y desarrollador backend, diseñé la arquitectura, integré APIs REST, modelé la base de datos y automaticé procesos periódicos con correcciones automaticas y notificaciones por correo. La solución se entregó con código, documentación y pruebas automatizadas.</p>
+        <p>Proyecto de título para una empresa de ingeniería y protección contra incendios. Como líder técnico y desarrollador backend, diseñé la arquitectura, integré APIs REST, modelé la base de datos y automaticé procesos periódicos con correcciones automáticas y notificaciones por correo. La solución se entregó con código, documentación y pruebas automatizadas.</p>
       </article>
 
       <h3 class="group-title">Proyectos propios</h3>
       <article class="proj">
-        <h3><a href="https://github.com/Kumati63/yt_downloader">YTDownloader</a></h3>
-        <span class="tags">Django · yt-dlp · Bootstrap</span>
-        <p>Aplicación web hecha en Django para descargar videos de YouTube en varias resoluciones, o solo el audio. Es responsiva y muestra mensajes claros cuando la URL no es válida.</p>
+        <h3><a href="https://github.com/Kumati63/yt_downloader">Downly</a></h3>
+        <span class="tags">Django · yt-dlp · FFmpeg</span>
+        <p>Primer proyecto que decidí crear en 2025 al comenzar mis estudios de programación. Después de mi defensa de título, decidi volver y mejorarlo</p>
+        <p>Es una aplicación web hecha en Django que descarga videos de YouTube, X (Twitter), Twitch y otros sitios compatibles con yt-dlp. Se pueden bajar en MP4 con video y audio unidos, en la resolución que se elija (hasta 4K), o solo el audio en MP3. Permite pegar hasta 10 enlaces a la vez, con una barra de progreso por video, y muestra mensajes claros cuando un enlace no es válido o el video no se puede descargar. Tiene un diseño propio de estilo anime y es responsiva.</p>
       </article>
     </section>
 
@@ -164,13 +173,9 @@ footer{color:var(--muted);font-size:.95rem;padding-top:1rem}
           <p class="group">Docker, Docker Compose, Git, pytest</p>
         </div>
         <div class="card">
-          <p>He trabajado principalmente en backend, pero generalmente tambien como administrador de proyectos.</p>
-          <p>Mi currículum está disponible para descargar</p>
-          <a class="btn"
-            href="Curriculum_Matias_Araya.pdf"
-            download="Curriculum_Matias_Araya.pdf">
-              Descargar currículum
-          </a>
+          <p>He trabajado principalmente en backend, aunque también he asumido la administración de proyectos.</p>
+          <p>Mi currículum está disponible para descargar.</p>
+          <a class="btn" href="Curriculum_Matias_Araya.pdf" download="Curriculum_Matias_Araya.pdf">Descargar currículum</a>
         </div>
       </div>
     </section>
